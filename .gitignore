@@ -1,13 +1,78 @@
-# Python-generated files
+# =========================
+# Python
+# =========================
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.py[cod]
+*.pyo
+*.pyd
+*.so
 
-# Virtual environments
-.venv
+# Virtual Environment
+.venv/
+venv/
+
+# Python Version
+.python-version
+
+# =========================
+# Environment Variables
+# =========================
 .env
 .env.*
 !.env.example
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# =========================
+# Testing
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Type Checking
+# =========================
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Alembic
+# =========================
+# (Keep migrations tracked!)
+# Do NOT ignore:
+# alembic/
+# alembic/versions/
+
+# =========================
+# Build
+# =========================
+dist/
+build/
+*.egg-info/
+
+# =========================
+# Temporary Files
+# =========================
+*.tmp
+*.swp
+*.swo 
