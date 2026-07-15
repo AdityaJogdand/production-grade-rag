@@ -1,0 +1,32 @@
+2026-07-15 21:44:25 | INFO     | app.db.database:<module>:15 | SQLAlchemy Engine initialized
+2026-07-15 21:44:25 | INFO     | __main__:<module>:13 | ========== CONFIG ==========
+2026-07-15 21:44:25 | INFO     | __main__:<module>:14 | Database URL : postgresql+psycopg://rag_user:aditya_123@localhost:5432/rag_db
+2026-07-15 21:44:25 | INFO     | __main__:<module>:15 | Redis URL    : redis://localhost:6379
+2026-07-15 21:44:25 | INFO     | __main__:<module>:17 | ========== ENGINE ==========
+2026-07-15 21:44:25 | INFO     | __main__:<module>:18 | Engine(postgresql+psycopg://rag_user:***@localhost:5432/rag_db)
+2026-07-15 21:44:25 | INFO     | __main__:<module>:20 | ========== CONNECTION TEST ==========
+2026-07-15 21:44:29 | INFO     | app.db.database:<module>:15 | SQLAlchemy Engine initialized
+2026-07-15 21:44:29 | INFO     | __main__:<module>:13 | ========== CONFIG ==========
+2026-07-15 21:44:29 | INFO     | __main__:<module>:14 | Database URL : postgresql+psycopg://rag_user:aditya_123@localhost:5432/rag_db
+2026-07-15 21:44:29 | INFO     | __main__:<module>:15 | Redis URL    : redis://localhost:6379
+2026-07-15 21:44:29 | INFO     | __main__:<module>:17 | ========== ENGINE ==========
+2026-07-15 21:44:29 | INFO     | __main__:<module>:18 | Engine(postgresql+psycopg://rag_user:***@localhost:5432/rag_db)
+2026-07-15 21:44:29 | INFO     | __main__:<module>:20 | ========== CONNECTION TEST ==========
+2026-07-15 21:44:57 | INFO     | app.db.database:<module>:15 | SQLAlchemy Engine initialized
+2026-07-15 21:44:57 | INFO     | __main__:<module>:13 | ========== CONFIG ==========
+2026-07-15 21:44:57 | INFO     | __main__:<module>:14 | Database URL : postgresql+psycopg://rag_user:aditya_123@localhost:5432/rag_db
+2026-07-15 21:44:57 | INFO     | __main__:<module>:15 | Redis URL    : redis://localhost:6379
+2026-07-15 21:44:57 | INFO     | __main__:<module>:17 | ========== ENGINE ==========
+2026-07-15 21:44:57 | INFO     | __main__:<module>:18 | Engine(postgresql+psycopg://rag_user:***@localhost:5432/rag_db)
+2026-07-15 21:44:57 | INFO     | __main__:<module>:20 | ========== CONNECTION TEST ==========
+2026-07-15 21:47:57 | INFO     | app.db.database:<module>:15 | SQLAlchemy Engine initialized
+2026-07-15 21:47:57 | INFO     | __main__:<module>:13 | ========== CONFIG ==========
+2026-07-15 21:47:57 | INFO     | __main__:<module>:14 | Database URL : postgresql+psycopg://rag_user:aditya_123@localhost:5432/rag_db
+2026-07-15 21:47:57 | INFO     | __main__:<module>:15 | Redis URL    : redis://localhost:6379
+2026-07-15 21:47:57 | INFO     | __main__:<module>:17 | ========== ENGINE ==========
+2026-07-15 21:47:57 | INFO     | __main__:<module>:18 | Engine(postgresql+psycopg://rag_user:***@localhost:5432/rag_db)
+2026-07-15 21:47:57 | INFO     | __main__:<module>:20 | ========== CONNECTION TEST ==========
+2026-07-15 21:47:57 | SUCCESS  | __main__:<module>:24 | PostgreSQL 17.10 (Debian 17.10-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-07-15 21:47:57 | INFO     | __main__:<module>:26 | ========== SESSION TEST ==========
+2026-07-15 21:47:57 | SUCCESS  | __main__:<module>:32 | Connected to DB: rag_db
+2026-07-15 21:47:57 | SUCCESS  | __main__:<module>:37 | Everything is working 🎉
