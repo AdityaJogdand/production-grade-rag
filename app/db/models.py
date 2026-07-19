@@ -53,8 +53,8 @@ class Document(Base):
     )
 
 
-# Gemini text-embedding-004 outputs 768 dimensions
-EMBEDDING_DIM = 768
+# Gemini gemini-embedding-001 outputs 3072 dimensions
+EMBEDDING_DIM = 3072
 
 
 class Chunk(Base):
