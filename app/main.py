@@ -4,7 +4,7 @@ import redis as redis_client
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from app.api.routes import documents
+from app.api.routes import documents, query
 from app.core.config import settings
 from app.core.logger import logger
 from app.db.database import engine
@@ -53,6 +53,7 @@ app = FastAPI(
 
 
 app.include_router(documents.router)
+app.include_router(query.router)
 
 
 @app.get("/health", tags=["Health"])
