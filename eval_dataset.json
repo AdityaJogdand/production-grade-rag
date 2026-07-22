@@ -1,0 +1,1152 @@
+[
+  {
+    "id": 1,
+    "question": "What is the Transformer architecture?",
+    "chunks": [
+      {
+        "chunk_id": 164,
+        "document_id": 11,
+        "chunk_index": 10,
+        "rerank_score": 6.9375,
+        "relevant": true,
+        "content_preview": "Figure 1: The Transformer - model architecture.\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, "
+      },
+      {
+        "chunk_id": 160,
+        "document_id": 11,
+        "chunk_index": 6,
+        "rerank_score": 5.75,
+        "relevant": true,
+        "content_preview": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Tran"
+      },
+      {
+        "chunk_id": 155,
+        "document_id": 11,
+        "chunk_index": 1,
+        "rerank_score": 5.0,
+        "relevant": true,
+        "content_preview": "mechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine transla"
+      },
+      {
+        "chunk_id": 162,
+        "document_id": 11,
+        "chunk_index": 8,
+        "rerank_score": 1.5625,
+        "relevant": false,
+        "content_preview": "textual entailment and learning task-independent sentence representations [4, 27, 28, 22].\nEnd-to-end memory networks are based on a recurrent attention mechanism instead of sequence-\naligned recurren"
+      },
+      {
+        "chunk_id": 165,
+        "document_id": 11,
+        "chunk_index": 11,
+        "rerank_score": -5.5625,
+        "relevant": false,
+        "content_preview": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\nDecoder:\nThe decoder is also composed of a st"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "What are the main components of the Transformer model?",
+    "chunks": [
+      {
+        "chunk_id": 164,
+        "document_id": 11,
+        "chunk_index": 10,
+        "rerank_score": 5.875,
+        "relevant": true,
+        "content_preview": "Figure 1: The Transformer - model architecture.\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, "
+      },
+      {
+        "chunk_id": 171,
+        "document_id": 11,
+        "chunk_index": 17,
+        "rerank_score": 1.0,
+        "relevant": false,
+        "content_preview": "Applications of Attention in our Model\nThe Transformer uses multi-head attention in three different ways:\n\u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand"
+      },
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": -2.0,
+        "relevant": false,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      },
+      {
+        "chunk_id": 165,
+        "document_id": 11,
+        "chunk_index": 11,
+        "rerank_score": -4.0625,
+        "relevant": false,
+        "content_preview": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\nDecoder:\nThe decoder is also composed of a st"
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": -5.25,
+        "relevant": false,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "How does the encoder work in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 164,
+        "document_id": 11,
+        "chunk_index": 10,
+        "rerank_score": 7.6875,
+        "relevant": true,
+        "content_preview": "Figure 1: The Transformer - model architecture.\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, "
+      },
+      {
+        "chunk_id": 171,
+        "document_id": 11,
+        "chunk_index": 17,
+        "rerank_score": 6.0,
+        "relevant": true,
+        "content_preview": "Applications of Attention in our Model\nThe Transformer uses multi-head attention in three different ways:\n\u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand"
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": 3.3125,
+        "relevant": true,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      },
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": 0.75,
+        "relevant": false,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      },
+      {
+        "chunk_id": 165,
+        "document_id": 11,
+        "chunk_index": 11,
+        "rerank_score": -0.125,
+        "relevant": false,
+        "content_preview": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\nDecoder:\nThe decoder is also composed of a st"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "How does the decoder work in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 164,
+        "document_id": 11,
+        "chunk_index": 10,
+        "rerank_score": 6.125,
+        "relevant": true,
+        "content_preview": "Figure 1: The Transformer - model architecture.\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, "
+      },
+      {
+        "chunk_id": 171,
+        "document_id": 11,
+        "chunk_index": 17,
+        "rerank_score": 3.5625,
+        "relevant": true,
+        "content_preview": "Applications of Attention in our Model\nThe Transformer uses multi-head attention in three different ways:\n\u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand"
+      },
+      {
+        "chunk_id": 165,
+        "document_id": 11,
+        "chunk_index": 11,
+        "rerank_score": 2.5,
+        "relevant": false,
+        "content_preview": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\nDecoder:\nThe decoder is also composed of a st"
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": 1.6875,
+        "relevant": false,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      },
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": -0.75,
+        "relevant": false,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "What is the difference between the encoder and decoder in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 164,
+        "document_id": 11,
+        "chunk_index": 10,
+        "rerank_score": 7.125,
+        "relevant": true,
+        "content_preview": "Figure 1: The Transformer - model architecture.\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, "
+      },
+      {
+        "chunk_id": 163,
+        "document_id": 11,
+        "chunk_index": 9,
+        "rerank_score": 6.75,
+        "relevant": true,
+        "content_preview": "Here, the encoder maps an input sequence of symbol representations (x1, ..., xn) to a sequence\nof continuous representations z = (z1, ..., zn). Given z, the decoder then generates an output\nsequence ("
+      },
+      {
+        "chunk_id": 171,
+        "document_id": 11,
+        "chunk_index": 17,
+        "rerank_score": 5.625,
+        "relevant": true,
+        "content_preview": "Applications of Attention in our Model\nThe Transformer uses multi-head attention in three different ways:\n\u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand"
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": 3.9375,
+        "relevant": true,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      },
+      {
+        "chunk_id": 165,
+        "document_id": 11,
+        "chunk_index": 11,
+        "rerank_score": 3.4375,
+        "relevant": true,
+        "content_preview": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\nDecoder:\nThe decoder is also composed of a st"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "question": "What is self-attention?",
+    "chunks": [
+      {
+        "chunk_id": 161,
+        "document_id": 11,
+        "chunk_index": 7,
+        "rerank_score": 5.25,
+        "relevant": true,
+        "content_preview": "in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nr"
+      },
+      {
+        "chunk_id": 178,
+        "document_id": 11,
+        "chunk_index": 24,
+        "rerank_score": 2.4375,
+        "relevant": false,
+        "content_preview": "executed operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6"
+      },
+      {
+        "chunk_id": 171,
+        "document_id": 11,
+        "chunk_index": 17,
+        "rerank_score": 2.0,
+        "relevant": false,
+        "content_preview": "Applications of Attention in our Model\nThe Transformer uses multi-head attention in three different ways:\n\u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand"
+      },
+      {
+        "chunk_id": 180,
+        "document_id": 11,
+        "chunk_index": 26,
+        "rerank_score": 1.125,
+        "relevant": false,
+        "content_preview": "or O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecu"
+      },
+      {
+        "chunk_id": 166,
+        "document_id": 11,
+        "chunk_index": 12,
+        "rerank_score": -0.6875,
+        "relevant": false,
+        "content_preview": "3.2\nAttention\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as "
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "question": "What is multi-head attention and why is it used?",
+    "chunks": [
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": 5.75,
+        "relevant": true,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      },
+      {
+        "chunk_id": 167,
+        "document_id": 11,
+        "chunk_index": 13,
+        "rerank_score": 5.75,
+        "relevant": true,
+        "content_preview": "Scaled Dot-Product Attention\nMulti-Head Attention\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.\nof the values, w"
+      },
+      {
+        "chunk_id": 171,
+        "document_id": 11,
+        "chunk_index": 17,
+        "rerank_score": 4.375,
+        "relevant": true,
+        "content_preview": "Applications of Attention in our Model\nThe Transformer uses multi-head attention in three different ways:\n\u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand"
+      },
+      {
+        "chunk_id": 169,
+        "document_id": 11,
+        "chunk_index": 15,
+        "rerank_score": 3.625,
+        "relevant": true,
+        "content_preview": "dot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it "
+      },
+      {
+        "chunk_id": 180,
+        "document_id": 11,
+        "chunk_index": 26,
+        "rerank_score": -3.6875,
+        "relevant": false,
+        "content_preview": "or O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecu"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "question": "What is scaled dot-product attention?",
+    "chunks": [
+      {
+        "chunk_id": 167,
+        "document_id": 11,
+        "chunk_index": 13,
+        "rerank_score": 7.4375,
+        "relevant": true,
+        "content_preview": "Scaled Dot-Product Attention\nMulti-Head Attention\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.\nof the values, w"
+      },
+      {
+        "chunk_id": 169,
+        "document_id": 11,
+        "chunk_index": 15,
+        "rerank_score": 6.75,
+        "relevant": true,
+        "content_preview": "dot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it "
+      },
+      {
+        "chunk_id": 168,
+        "document_id": 11,
+        "chunk_index": 14,
+        "rerank_score": 5.875,
+        "relevant": true,
+        "content_preview": "into a matrix Q. The keys and values are also packed together into matrices K and V . We compute\nthe matrix of outputs as:\nAttention(Q, K, V ) = softmax(QKT\n\u221adk\n)V\n(1)\nThe two most commonly used atten"
+      },
+      {
+        "chunk_id": 166,
+        "document_id": 11,
+        "chunk_index": 12,
+        "rerank_score": -1.8125,
+        "relevant": false,
+        "content_preview": "3.2\nAttention\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as "
+      },
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": -2.625,
+        "relevant": false,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "question": "Why does the paper scale attention scores by the square root of dk?",
+    "chunks": [
+      {
+        "chunk_id": 169,
+        "document_id": 11,
+        "chunk_index": 15,
+        "rerank_score": 7.4375,
+        "relevant": true,
+        "content_preview": "dot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it "
+      },
+      {
+        "chunk_id": 168,
+        "document_id": 11,
+        "chunk_index": 14,
+        "rerank_score": 6.375,
+        "relevant": true,
+        "content_preview": "into a matrix Q. The keys and values are also packed together into matrices K and V . We compute\nthe matrix of outputs as:\nAttention(Q, K, V ) = softmax(QKT\n\u221adk\n)V\n(1)\nThe two most commonly used atten"
+      },
+      {
+        "chunk_id": 167,
+        "document_id": 11,
+        "chunk_index": 13,
+        "rerank_score": 5.1875,
+        "relevant": true,
+        "content_preview": "Scaled Dot-Product Attention\nMulti-Head Attention\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.\nof the values, w"
+      },
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": -2.5,
+        "relevant": false,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      },
+      {
+        "chunk_id": 166,
+        "document_id": 11,
+        "chunk_index": 12,
+        "rerank_score": -5.8125,
+        "relevant": false,
+        "content_preview": "3.2\nAttention\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as "
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "question": "How are attention heads combined after computation?",
+    "chunks": [
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": 6.625,
+        "relevant": true,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      },
+      {
+        "chunk_id": 167,
+        "document_id": 11,
+        "chunk_index": 13,
+        "rerank_score": 6.3125,
+        "relevant": true,
+        "content_preview": "Scaled Dot-Product Attention\nMulti-Head Attention\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several\nattention layers running in parallel.\nof the values, w"
+      },
+      {
+        "chunk_id": 168,
+        "document_id": 11,
+        "chunk_index": 14,
+        "rerank_score": 3.25,
+        "relevant": true,
+        "content_preview": "into a matrix Q. The keys and values are also packed together into matrices K and V . We compute\nthe matrix of outputs as:\nAttention(Q, K, V ) = softmax(QKT\n\u221adk\n)V\n(1)\nThe two most commonly used atten"
+      },
+      {
+        "chunk_id": 169,
+        "document_id": 11,
+        "chunk_index": 15,
+        "rerank_score": 2.3125,
+        "relevant": false,
+        "content_preview": "dot product attention without scaling for larger values of dk [3]. We suspect that for large values of\ndk, the dot products grow large in magnitude, pushing the softmax function into regions where it "
+      },
+      {
+        "chunk_id": 166,
+        "document_id": 11,
+        "chunk_index": 12,
+        "rerank_score": 2.0,
+        "relevant": false,
+        "content_preview": "3.2\nAttention\nAn attention function can be described as mapping a query and a set of key-value pairs to an output,\nwhere the query, keys, values, and output are all vectors. The output is computed as "
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "question": "How does positional encoding work in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 175,
+        "document_id": 11,
+        "chunk_index": 21,
+        "rerank_score": 6.875,
+        "relevant": true,
+        "content_preview": "tokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas "
+      },
+      {
+        "chunk_id": 174,
+        "document_id": 11,
+        "chunk_index": 20,
+        "rerank_score": 2.4375,
+        "relevant": false,
+        "content_preview": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\n"
+      },
+      {
+        "chunk_id": 171,
+        "document_id": 11,
+        "chunk_index": 17,
+        "rerank_score": 1.875,
+        "relevant": false,
+        "content_preview": "Applications of Attention in our Model\nThe Transformer uses multi-head attention in three different ways:\n\u2022 In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer,\nand"
+      },
+      {
+        "chunk_id": 176,
+        "document_id": 11,
+        "chunk_index": 22,
+        "rerank_score": 0.625,
+        "relevant": false,
+        "content_preview": "PEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal versi"
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": 0.5,
+        "relevant": false,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "question": "Why is positional encoding needed in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 175,
+        "document_id": 11,
+        "chunk_index": 21,
+        "rerank_score": 6.5625,
+        "relevant": true,
+        "content_preview": "tokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas "
+      },
+      {
+        "chunk_id": 161,
+        "document_id": 11,
+        "chunk_index": 7,
+        "rerank_score": 5.25,
+        "relevant": true,
+        "content_preview": "in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nr"
+      },
+      {
+        "chunk_id": 189,
+        "document_id": 11,
+        "chunk_index": 35,
+        "rerank_score": 4.0625,
+        "relevant": true,
+        "content_preview": "bigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly iden"
+      },
+      {
+        "chunk_id": 174,
+        "document_id": 11,
+        "chunk_index": 20,
+        "rerank_score": 3.9375,
+        "relevant": true,
+        "content_preview": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\n"
+      },
+      {
+        "chunk_id": 176,
+        "document_id": 11,
+        "chunk_index": 22,
+        "rerank_score": 1.75,
+        "relevant": false,
+        "content_preview": "PEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal versi"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "question": "What sine and cosine functions are used for positional encoding?",
+    "chunks": [
+      {
+        "chunk_id": 175,
+        "document_id": 11,
+        "chunk_index": 21,
+        "rerank_score": 7.625,
+        "relevant": true,
+        "content_preview": "tokens in the sequence. To this end, we add \"positional encodings\" to the input embeddings at the\nbottoms of the encoder and decoder stacks. The positional encodings have the same dimension dmodel\nas "
+      },
+      {
+        "chunk_id": 189,
+        "document_id": 11,
+        "chunk_index": 35,
+        "rerank_score": 2.5625,
+        "relevant": false,
+        "content_preview": "bigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly iden"
+      },
+      {
+        "chunk_id": 176,
+        "document_id": 11,
+        "chunk_index": 22,
+        "rerank_score": -0.625,
+        "relevant": false,
+        "content_preview": "PEpos.\nWe also experimented with using learned positional embeddings [9] instead, and found that the two\nversions produced nearly identical results (see Table 3 row (E)). We chose the sinusoidal versi"
+      },
+      {
+        "chunk_id": 174,
+        "document_id": 11,
+        "chunk_index": 20,
+        "rerank_score": -1.0625,
+        "relevant": false,
+        "content_preview": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\n"
+      },
+      {
+        "chunk_id": 173,
+        "document_id": 11,
+        "chunk_index": 19,
+        "rerank_score": -4.8125,
+        "relevant": false,
+        "content_preview": "FFN(x) = max(0, xW1 + b1)W2 + b2\n(2)\nWhile the linear transformations are the same across different positions, they use different parameters\nfrom layer to layer. Another way of describing this is as t"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "question": "What is the role of the feed-forward network in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 164,
+        "document_id": 11,
+        "chunk_index": 10,
+        "rerank_score": 5.5,
+        "relevant": true,
+        "content_preview": "Figure 1: The Transformer - model architecture.\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, "
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": 2.9375,
+        "relevant": false,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      },
+      {
+        "chunk_id": 173,
+        "document_id": 11,
+        "chunk_index": 19,
+        "rerank_score": 0.4375,
+        "relevant": false,
+        "content_preview": "FFN(x) = max(0, xW1 + b1)W2 + b2\n(2)\nWhile the linear transformations are the same across different positions, they use different parameters\nfrom layer to layer. Another way of describing this is as t"
+      },
+      {
+        "chunk_id": 170,
+        "document_id": 11,
+        "chunk_index": 16,
+        "rerank_score": -1.625,
+        "relevant": false,
+        "content_preview": "output values. These are concatenated and once again projected, resulting in the final values, as\ndepicted in Figure 2.\nMulti-head attention allows the model to jointly attend to information from diff"
+      },
+      {
+        "chunk_id": 165,
+        "document_id": 11,
+        "chunk_index": 11,
+        "rerank_score": -3.8125,
+        "relevant": false,
+        "content_preview": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\nDecoder:\nThe decoder is also composed of a st"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "question": "What is layer normalization and where is it applied in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 164,
+        "document_id": 11,
+        "chunk_index": 10,
+        "rerank_score": 5.625,
+        "relevant": true,
+        "content_preview": "Figure 1: The Transformer - model architecture.\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully\nconnected layers for both the encoder and decoder, "
+      },
+      {
+        "chunk_id": 194,
+        "document_id": 11,
+        "chunk_index": 40,
+        "rerank_score": 4.6875,
+        "relevant": true,
+        "content_preview": "comments, corrections and inspiration.\nReferences\n[1] Jimmy Lei Ba, Jamie Ryan Kiros, and Geoffrey E Hinton. Layer normalization. arXiv preprint\narXiv:1607.06450, 2016.\n[2] Dzmitry Bahdanau, Kyunghyun"
+      },
+      {
+        "chunk_id": 165,
+        "document_id": 11,
+        "chunk_index": 11,
+        "rerank_score": 2.375,
+        "relevant": false,
+        "content_preview": "itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding\nlayers, produce outputs of dimension dmodel = 512.\nDecoder:\nThe decoder is also composed of a st"
+      },
+      {
+        "chunk_id": 173,
+        "document_id": 11,
+        "chunk_index": 19,
+        "rerank_score": -2.625,
+        "relevant": false,
+        "content_preview": "FFN(x) = max(0, xW1 + b1)W2 + b2\n(2)\nWhile the linear transformations are the same across different positions, they use different parameters\nfrom layer to layer. Another way of describing this is as t"
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": -3.6875,
+        "relevant": false,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "question": "What optimizer was used to train the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 182,
+        "document_id": 11,
+        "chunk_index": 28,
+        "rerank_score": 3.1875,
+        "relevant": true,
+        "content_preview": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the ba"
+      },
+      {
+        "chunk_id": 186,
+        "document_id": 11,
+        "chunk_index": 32,
+        "rerank_score": 2.125,
+        "relevant": false,
+        "content_preview": "were chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].\nTable 2 summarizes our results"
+      },
+      {
+        "chunk_id": 184,
+        "document_id": 11,
+        "chunk_index": 30,
+        "rerank_score": 0.125,
+        "relevant": false,
+        "content_preview": "sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPd"
+      },
+      {
+        "chunk_id": 187,
+        "document_id": 11,
+        "chunk_index": 33,
+        "rerank_score": -0.0625,
+        "relevant": false,
+        "content_preview": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Liste"
+      },
+      {
+        "chunk_id": 156,
+        "document_id": 11,
+        "chunk_index": 2,
+        "rerank_score": -0.125,
+        "relevant": false,
+        "content_preview": "best models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Eq"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "question": "What learning rate schedule was used during training?",
+    "chunks": [
+      {
+        "chunk_id": 182,
+        "document_id": 11,
+        "chunk_index": 28,
+        "rerank_score": 4.0625,
+        "relevant": true,
+        "content_preview": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the ba"
+      },
+      {
+        "chunk_id": 181,
+        "document_id": 11,
+        "chunk_index": 27,
+        "rerank_score": -0.5,
+        "relevant": false,
+        "content_preview": "and semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset"
+      },
+      {
+        "chunk_id": 184,
+        "document_id": 11,
+        "chunk_index": 30,
+        "rerank_score": -2.75,
+        "relevant": false,
+        "content_preview": "sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPd"
+      },
+      {
+        "chunk_id": 196,
+        "document_id": 11,
+        "chunk_index": 42,
+        "rerank_score": -3.1875,
+        "relevant": false,
+        "content_preview": "tional sequence to sequence learning. arXiv preprint arXiv:1705.03122v2, 2017.\n[10] Alex Graves.\nGenerating sequences with recurrent neural networks.\narXiv preprint\narXiv:1308.0850, 2013.\n[11] Kaiming"
+      },
+      {
+        "chunk_id": 201,
+        "document_id": 11,
+        "chunk_index": 47,
+        "rerank_score": -4.5625,
+        "relevant": false,
+        "content_preview": "nov. Dropout: a simple way to prevent neural networks from overfitting. Journal of Machine\nLearning Research, 15(1):1929\u20131958, 2014.\n[34] Sainbayar Sukhbaatar, Arthur Szlam, Jason Weston, and Rob Ferg"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "question": "What regularization techniques were used in the Transformer?",
+    "chunks": [
+      {
+        "chunk_id": 184,
+        "document_id": 11,
+        "chunk_index": 30,
+        "rerank_score": 1.5,
+        "relevant": false,
+        "content_preview": "sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPd"
+      },
+      {
+        "chunk_id": 189,
+        "document_id": 11,
+        "chunk_index": 35,
+        "rerank_score": 1.1875,
+        "relevant": false,
+        "content_preview": "bigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our\nsinusoidal positional encoding with learned positional embeddings [9], and observe nearly iden"
+      },
+      {
+        "chunk_id": 187,
+        "document_id": 11,
+        "chunk_index": 33,
+        "rerank_score": -0.5625,
+        "relevant": false,
+        "content_preview": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Liste"
+      },
+      {
+        "chunk_id": 182,
+        "document_id": 11,
+        "chunk_index": 28,
+        "rerank_score": -2.375,
+        "relevant": false,
+        "content_preview": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the ba"
+      },
+      {
+        "chunk_id": 172,
+        "document_id": 11,
+        "chunk_index": 18,
+        "rerank_score": -2.6875,
+        "relevant": false,
+        "content_preview": "encoder.\n\u2022 Similarly, self-attention layers in the decoder allow each position in the decoder to attend to\nall positions in the decoder up to and including that position. We need to prevent leftward\ni"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "question": "How long was the Transformer trained and on what hardware?",
+    "chunks": [
+      {
+        "chunk_id": 160,
+        "document_id": 11,
+        "chunk_index": 6,
+        "rerank_score": 5.125,
+        "relevant": true,
+        "content_preview": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Tran"
+      },
+      {
+        "chunk_id": 186,
+        "document_id": 11,
+        "chunk_index": 32,
+        "rerank_score": 2.375,
+        "relevant": false,
+        "content_preview": "were chosen after experimentation on the development set. We set the maximum output length during\ninference to input length + 50, but terminate early when possible [38].\nTable 2 summarizes our results"
+      },
+      {
+        "chunk_id": 182,
+        "document_id": 11,
+        "chunk_index": 28,
+        "rerank_score": 2.3125,
+        "relevant": false,
+        "content_preview": "We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using\nthe hyperparameters described throughout the paper, each training step took about 0.4 seconds. We\ntrained the ba"
+      },
+      {
+        "chunk_id": 184,
+        "document_id": 11,
+        "chunk_index": 30,
+        "rerank_score": 1.3125,
+        "relevant": false,
+        "content_preview": "sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPd"
+      },
+      {
+        "chunk_id": 181,
+        "document_id": 11,
+        "chunk_index": 27,
+        "rerank_score": -0.6875,
+        "relevant": false,
+        "content_preview": "and semantic structure of the sentences.\n5\nTraining\nThis section describes the training regime for our models.\n5.1\nTraining Data and Batching\nWe trained on the standard WMT 2014 English-German dataset"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "question": "What BLEU score did the Transformer achieve on English to German translation?",
+    "chunks": [
+      {
+        "chunk_id": 155,
+        "document_id": 11,
+        "chunk_index": 1,
+        "rerank_score": 6.875,
+        "relevant": true,
+        "content_preview": "mechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine transla"
+      },
+      {
+        "chunk_id": 184,
+        "document_id": 11,
+        "chunk_index": 30,
+        "rerank_score": 6.5,
+        "relevant": true,
+        "content_preview": "sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPd"
+      },
+      {
+        "chunk_id": 185,
+        "document_id": 11,
+        "chunk_index": 31,
+        "rerank_score": 6.4375,
+        "relevant": true,
+        "content_preview": "surpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.\nOn the WMT 2014 English-to-French translation task, our big model achieves"
+      },
+      {
+        "chunk_id": 183,
+        "document_id": 11,
+        "chunk_index": 29,
+        "rerank_score": 6.3125,
+        "relevant": true,
+        "content_preview": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\nModel\nB"
+      },
+      {
+        "chunk_id": 187,
+        "document_id": 11,
+        "chunk_index": 33,
+        "rerank_score": 5.125,
+        "relevant": true,
+        "content_preview": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Liste"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "question": "What BLEU score did the Transformer achieve on English to French translation?",
+    "chunks": [
+      {
+        "chunk_id": 185,
+        "document_id": 11,
+        "chunk_index": 31,
+        "rerank_score": 7.4375,
+        "relevant": true,
+        "content_preview": "surpasses all previously published models and ensembles, at a fraction of the training cost of any of\nthe competitive models.\nOn the WMT 2014 English-to-French translation task, our big model achieves"
+      },
+      {
+        "chunk_id": 155,
+        "document_id": 11,
+        "chunk_index": 1,
+        "rerank_score": 6.6875,
+        "relevant": true,
+        "content_preview": "mechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine transla"
+      },
+      {
+        "chunk_id": 183,
+        "document_id": 11,
+        "chunk_index": 29,
+        "rerank_score": 6.4375,
+        "relevant": true,
+        "content_preview": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\nModel\nB"
+      },
+      {
+        "chunk_id": 184,
+        "document_id": 11,
+        "chunk_index": 30,
+        "rerank_score": 4.125,
+        "relevant": true,
+        "content_preview": "sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPd"
+      },
+      {
+        "chunk_id": 187,
+        "document_id": 11,
+        "chunk_index": 33,
+        "rerank_score": 2.6875,
+        "relevant": false,
+        "content_preview": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base\nmodel. All metrics are on the English-to-German translation development set, newstest2013. Liste"
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "question": "How does the Transformer compare to recurrent neural networks in terms of performance?",
+    "chunks": [
+      {
+        "chunk_id": 192,
+        "document_id": 11,
+        "chunk_index": 38,
+        "rerank_score": 6.9375,
+        "relevant": true,
+        "content_preview": "for both WSJ only and the semi-supervised setting.\nOur results in Table 4 show that despite the lack of task-specific tuning our model performs sur-\nprisingly well, yielding better results than all pr"
+      },
+      {
+        "chunk_id": 160,
+        "document_id": 11,
+        "chunk_index": 6,
+        "rerank_score": 6.25,
+        "relevant": true,
+        "content_preview": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead\nrelying entirely on an attention mechanism to draw global dependencies between input and output.\nThe Tran"
+      },
+      {
+        "chunk_id": 155,
+        "document_id": 11,
+        "chunk_index": 1,
+        "rerank_score": 4.8125,
+        "relevant": true,
+        "content_preview": "mechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine transla"
+      },
+      {
+        "chunk_id": 183,
+        "document_id": 11,
+        "chunk_index": 29,
+        "rerank_score": 2.4375,
+        "relevant": false,
+        "content_preview": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the\nEnglish-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\nModel\nB"
+      },
+      {
+        "chunk_id": 177,
+        "document_id": 11,
+        "chunk_index": 23,
+        "rerank_score": 0.8125,
+        "relevant": false,
+        "content_preview": "One is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is th"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "question": "Why is self-attention better than recurrence for sequence modeling?",
+    "chunks": [
+      {
+        "chunk_id": 178,
+        "document_id": 11,
+        "chunk_index": 24,
+        "rerank_score": 8.9375,
+        "relevant": true,
+        "content_preview": "executed operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6"
+      },
+      {
+        "chunk_id": 159,
+        "document_id": 11,
+        "chunk_index": 5,
+        "rerank_score": 6.1875,
+        "relevant": true,
+        "content_preview": "sequential nature precludes parallelization within training examples, which becomes critical at longer\nsequence lengths, as memory constraints limit batching across examples. Recent work has achieved\n"
+      },
+      {
+        "chunk_id": 161,
+        "document_id": 11,
+        "chunk_index": 7,
+        "rerank_score": 5.1875,
+        "relevant": true,
+        "content_preview": "in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes\nit more difficult to learn dependencies between distant positions [12]. In the Transformer this is\nr"
+      },
+      {
+        "chunk_id": 177,
+        "document_id": 11,
+        "chunk_index": 23,
+        "rerank_score": 5.0625,
+        "relevant": true,
+        "content_preview": "One is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is th"
+      },
+      {
+        "chunk_id": 179,
+        "document_id": 11,
+        "chunk_index": 25,
+        "rerank_score": 1.3125,
+        "relevant": false,
+        "content_preview": "length n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "question": "What are the computational complexity advantages of self-attention over RNNs?",
+    "chunks": [
+      {
+        "chunk_id": 178,
+        "document_id": 11,
+        "chunk_index": 24,
+        "rerank_score": 9.3125,
+        "relevant": true,
+        "content_preview": "executed operations, whereas a recurrent layer requires O(n) sequential operations. In terms of\ncomputational complexity, self-attention layers are faster than recurrent layers when the sequence\n6"
+      },
+      {
+        "chunk_id": 177,
+        "document_id": 11,
+        "chunk_index": 23,
+        "rerank_score": 6.625,
+        "relevant": true,
+        "content_preview": "One is the total computational complexity per layer. Another is the amount of computation that can\nbe parallelized, as measured by the minimum number of sequential operations required.\nThe third is th"
+      },
+      {
+        "chunk_id": 174,
+        "document_id": 11,
+        "chunk_index": 20,
+        "rerank_score": 5.3125,
+        "relevant": true,
+        "content_preview": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations\nfor different layer types. n is the sequence length, d is the representation dimension, k is the kernel\n"
+      },
+      {
+        "chunk_id": 180,
+        "document_id": 11,
+        "chunk_index": 26,
+        "rerank_score": 4.0,
+        "relevant": true,
+        "content_preview": "or O(logk(n)) in the case of dilated convolutions [18], increasing the length of the longest paths\nbetween any two positions in the network. Convolutional layers are generally more expensive than\nrecu"
+      },
+      {
+        "chunk_id": 179,
+        "document_id": 11,
+        "chunk_index": 25,
+        "rerank_score": 2.4375,
+        "relevant": false,
+        "content_preview": "length n is smaller than the representation dimensionality d, which is most often the case with\nsentence representations used by state-of-the-art models in machine translations, such as word-piece\n[38"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "question": "What tasks beyond translation did the Transformer demonstrate results on?",
+    "chunks": [
+      {
+        "chunk_id": 192,
+        "document_id": 11,
+        "chunk_index": 38,
+        "rerank_score": 6.1875,
+        "relevant": true,
+        "content_preview": "for both WSJ only and the semi-supervised setting.\nOur results in Table 4 show that despite the lack of task-specific tuning our model performs sur-\nprisingly well, yielding better results than all pr"
+      },
+      {
+        "chunk_id": 155,
+        "document_id": 11,
+        "chunk_index": 1,
+        "rerank_score": 4.875,
+        "relevant": true,
+        "content_preview": "mechanism. We propose a new simple network architecture, the Transformer,\nbased solely on attention mechanisms, dispensing with recurrence and convolutions\nentirely. Experiments on two machine transla"
+      },
+      {
+        "chunk_id": 193,
+        "document_id": 11,
+        "chunk_index": 39,
+        "rerank_score": 4.8125,
+        "relevant": true,
+        "content_preview": "on recurrent or convolutional layers. On both WMT 2014 English-to-German and WMT 2014\nEnglish-to-French translation tasks, we achieve a new state of the art. In the former task our best\nmodel outperfo"
+      },
+      {
+        "chunk_id": 156,
+        "document_id": 11,
+        "chunk_index": 2,
+        "rerank_score": 2.9375,
+        "relevant": false,
+        "content_preview": "best models from the literature. We show that the Transformer generalizes well to\nother tasks by applying it successfully to English constituency parsing both with\nlarge and limited training data.\n\u2217Eq"
+      },
+      {
+        "chunk_id": 184,
+        "document_id": 11,
+        "chunk_index": 30,
+        "rerank_score": 2.9375,
+        "relevant": false,
+        "content_preview": "sub-layer input and normalized. In addition, we apply dropout to the sums of the embeddings and the\npositional encodings in both the encoder and decoder stacks. For the base model, we use a rate of\nPd"
+      }
+    ]
+  }
+]

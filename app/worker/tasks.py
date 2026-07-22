@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from celery import Task
 from celery.utils.log import get_task_logger
+from sqlalchemy import func
 
 from app.db.models import Chunk, Document, DocumentStatus
 from app.db.session import SessionLocal
@@ -133,6 +134,7 @@ def ingest_document(self, document_id: int, file_path: str, file_type: str):
                     chunk_index=batch_start + i,
                     content=chunk,
                     embedding=embedding,
+                    content_tsv=func.to_tsvector("english", chunk),
                 )
                 for i, (chunk, embedding) in enumerate(zip(batch_chunks, batch_embeddings))
             ]
