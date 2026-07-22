@@ -38,9 +38,23 @@ class Settings(BaseSettings):
     top_k: int
     cache_ttl: int
 
+    # -------------------------
+    # Ingestion
+    # -------------------------
+    uploads_dir: str = "./uploads"
+    max_file_size_mb: int = 200
+
+    # -------------------------
+    # Langfuse
+    # -------------------------
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         case_sensitive=False,
+        extra="ignore",
     )
 
     @computed_field

@@ -11,14 +11,15 @@ def parse_pdf(content: bytes) -> str:
     text_parts = []
 
     with fitz.open(stream=content, filetype="pdf") as doc:
+        page_count = doc.page_count
         for page_num, page in enumerate(doc, start=1):
             page_text = page.get_text().strip()
             if page_text:
                 text_parts.append(page_text)
-            logger.debug(f"PDF page {page_num}/{doc.page_count} parsed")
+            logger.debug(f"PDF page {page_num}/{page_count} parsed")
 
     extracted = "\n\n".join(text_parts)
-    logger.info(f"PDF parsed: {doc.page_count} pages, {len(extracted)} characters")
+    logger.info(f"PDF parsed: {page_count} pages, {len(extracted)} characters")
     return extracted
 
 

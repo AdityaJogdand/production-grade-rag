@@ -1,27 +1,31 @@
+import os
+import uuid
+
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.logger import logger
-from app.db.models import Chunk, Document, DocumentStatus
+from app.db.models import Document, DocumentStatus
 from app.db.session import get_db
-from app.embeddings.embedder import embed_texts
-from app.ingestion.chunker import chunk_text
-from app.ingestion.parsers import parse_document
+from app.worker.tasks import ingest_document
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".md"}
-MAX_FILE_SIZE_MB = 50
 
 
-@router.post("/upload", status_code=201)
+@router.post("/upload", status_code=202)
 async def upload_document(
     file: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
-    """Upload and fully ingest a document (PDF, DOCX, TXT, MD)."""
-
-    # ── 1. Validate file extension ────────────────────────
+    """
+    Accept a document upload and enqueue it for background ingestion.
+    Returns immediately with the document ID and 'pending' status.
+    Poll GET /documents/{id} to track progress.
+    """
+    # ── 1. Validate extension ─────────────────────────────
     filename = file.filename or ""
     ext = "." + filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
 
@@ -33,71 +37,67 @@ async def upload_document(
 
     file_type = ext.lstrip(".")
 
-    # ── 2. Read and validate file size ───────────────────
-    contents = await file.read()
-    size_mb = len(contents) / (1024 * 1024)
+    # ── 2. Validate file size ────────────────────────────
+    # Stream-read in 1 MB chunks to avoid loading entire file into RAM
+    max_bytes = settings.max_file_size_mb * 1024 * 1024
+    uploads_dir = os.path.abspath(settings.uploads_dir)
+    os.makedirs(uploads_dir, exist_ok=True)
+    tmp_path = os.path.join(uploads_dir, f"{uuid.uuid4().hex}_{filename}")
 
-    if size_mb > MAX_FILE_SIZE_MB:
-        raise HTTPException(
-            status_code=413,
-            detail=f"File too large ({size_mb:.1f} MB). Max allowed: {MAX_FILE_SIZE_MB} MB",
-        )
+    total_bytes = 0
+    try:
+        with open(tmp_path, "wb") as out:
+            while chunk := await file.read(1024 * 1024):  # 1 MB chunks
+                total_bytes += len(chunk)
+                if total_bytes > max_bytes:
+                    raise HTTPException(
+                        status_code=413,
+                        detail=f"File exceeds maximum allowed size of {settings.max_file_size_mb} MB",
+                    )
+                out.write(chunk)
+    except HTTPException:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
+        raise
 
-    # ── 3. Create Document record (status=pending) ───────
+    size_mb = round(total_bytes / (1024 * 1024), 3)
+
+    # ── 3. Create Document record (status=pending) ────────
     doc = Document(
         filename=filename,
         file_type=file_type,
-        file_size_mb=round(size_mb, 3),
+        file_size_mb=size_mb,
         status=DocumentStatus.pending,
         chunk_count=0,
     )
     db.add(doc)
     db.commit()
     db.refresh(doc)
-    logger.info(f"Document created: id={doc.id} filename={doc.filename} size={size_mb:.2f}MB")
+    logger.info(f"Document created: id={doc.id} filename={filename} size={size_mb:.2f}MB → queued")
 
-    try:
-        # ── 4. Parse raw text from file ──────────────────
-        doc.status = DocumentStatus.processing
-        db.commit()
+    # ── 4. Dispatch Celery task ────────────────────────────
+    ingest_document.delay(doc.id, tmp_path, file_type)
 
-        text = parse_document(contents, file_type)
-        logger.info(f"Document id={doc.id} parsed: {len(text)} characters")
+    return {
+        "id": doc.id,
+        "filename": doc.filename,
+        "file_type": doc.file_type,
+        "size_mb": doc.file_size_mb,
+        "status": doc.status,
+        "created_at": doc.created_at.isoformat(),
+        "message": "Document queued for ingestion. Poll GET /documents/{id} for status.",
+    }
 
-        # ── 5. Chunk the text ────────────────────────────
-        chunks = chunk_text(text)
-        logger.info(f"Document id={doc.id} chunked: {len(chunks)} chunks")
 
-        if not chunks:
-            raise ValueError("No chunks produced from document")
-
-        # ── 6. Embed all chunks ──────────────────────────
-        embeddings = embed_texts(chunks)
-        logger.info(f"Document id={doc.id} embedded: {len(embeddings)} vectors")
-
-        # ── 7. Save chunks to DB ─────────────────────────
-        chunk_rows = [
-            Chunk(
-                document_id=doc.id,
-                chunk_index=i,
-                content=chunk,
-                embedding=embedding,
-            )
-            for i, (chunk, embedding) in enumerate(zip(chunks, embeddings))
-        ]
-        db.bulk_save_objects(chunk_rows)
-
-        # ── 8. Mark document as completed ────────────────
-        doc.status = DocumentStatus.completed
-        doc.chunk_count = len(chunks)
-        db.commit()
-        logger.info(f"Document id={doc.id} ingestion complete: {len(chunks)} chunks stored")
-
-    except Exception as e:
-        doc.status = DocumentStatus.failed
-        db.commit()
-        logger.error(f"Document id={doc.id} ingestion failed: {e}")
-        raise HTTPException(status_code=500, detail=f"Ingestion failed: {str(e)}")
+@router.get("/{document_id}", status_code=200)
+def get_document_status(
+    document_id: int,
+    db: Session = Depends(get_db),
+):
+    """Return the current ingestion status and chunk count for a document."""
+    doc = db.get(Document, document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail=f"Document {document_id} not found")
 
     return {
         "id": doc.id,
@@ -107,5 +107,5 @@ async def upload_document(
         "status": doc.status,
         "chunk_count": doc.chunk_count,
         "created_at": doc.created_at.isoformat(),
-        "message": "Document uploaded and ingested successfully",
+        "updated_at": doc.updated_at.isoformat(),
     }
