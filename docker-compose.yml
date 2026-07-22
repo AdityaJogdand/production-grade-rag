@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: rag_user
-      POSTGRES_PASSWORD: rag_password
+      POSTGRES_PASSWORD: aditya_123
       POSTGRES_DB: rag_db
     ports:
       - "5432:5432"
