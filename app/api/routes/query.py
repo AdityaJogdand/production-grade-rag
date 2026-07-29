@@ -5,8 +5,10 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.cache.cache import get_cached, set_cache
+from app.cache.semantic_cache import get_semantic_cached, set_semantic_cache
 from app.core.logger import logger
 from app.db.session import get_db
+from app.embeddings.embedder import embed_query
 from app.guardrails.exceptions import GuardrailViolation
 from app.guardrails.input_guards import run_input_guards
 from app.guardrails.output_guards import run_output_guards
@@ -40,20 +42,27 @@ def query(request: QueryRequest, http_request: Request, db: Session = Depends(ge
         logger.warning(f"Input guardrail blocked [{e.guard}]: {e.reason}")
         raise HTTPException(status_code=400, detail={"guard": e.guard, "reason": e.reason})
 
-    # ── 2. Check cache ────────────────────────────────────
+    # ── 2. Exact cache (free, no API call) ────────────────
     cached = get_cached(q)
     if cached:
         return {**cached, "cached": True}
 
+    # ── 3. Embed query (reused for semantic cache + retrieval) ──
     logger.info(f"Query received: '{q[:80]}'")
+    query_vector = embed_query(q)
+
+    # ── 4. Semantic cache (paraphrase-aware) ──────────────
+    sem_cached = get_semantic_cached(query_vector)
+    if sem_cached:
+        return {**sem_cached, "cached": True, "cache_type": "semantic"}
 
     lf = get_langfuse()
 
     with lf.start_as_current_observation(name="rag-query", input={"query": q}) if lf else _noop():
 
-        # ── 3. Retrieve top-k chunks ──────────────────────
+        # ── 5. Retrieve top-k chunks (reuse pre-computed embedding) ──
         with lf.start_as_current_observation(name="retrieval", as_type="retriever", input={"query": q}) if lf else _noop():
-            chunks = retrieve_chunks(q, db)
+            chunks = retrieve_chunks(q, db, query_vector=query_vector)
             if lf:
                 lf.update_current_span(output={"chunk_count": len(chunks), "chunks": [c["content"][:100] for c in chunks]})
 
@@ -68,13 +77,13 @@ def query(request: QueryRequest, http_request: Request, db: Session = Depends(ge
                 "cached": False,
             }
 
-        # ── 4. Rerank chunks ──────────────────────────────
+        # ── 6. Rerank chunks ──────────────────────────────
         with lf.start_as_current_observation(name="reranking", as_type="span", input={"query": q, "chunk_count": len(chunks)}) if lf else _noop():
             ranked_chunks = rerank(q, chunks)
             if lf:
                 lf.update_current_span(output={"top_score": ranked_chunks[0]["rerank_score"], "ranked_count": len(ranked_chunks)})
 
-        # ── 5. Generate answer ────────────────────────────
+        # ── 7. Generate answer ────────────────────────────
         with lf.start_as_current_observation(name="generation", as_type="generation", input={"query": q, "context_chunks": len(ranked_chunks)}) if lf else _noop():
             answer = generate_answer(q, ranked_chunks)
             if lf:
@@ -112,6 +121,7 @@ def query(request: QueryRequest, http_request: Request, db: Session = Depends(ge
     }
 
     set_cache(q, response)
+    set_semantic_cache(q, query_vector, response)
     return response
 
 

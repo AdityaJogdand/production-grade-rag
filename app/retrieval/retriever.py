@@ -77,15 +77,18 @@ def _reciprocal_rank_fusion(
     return ranked
 
 
-def retrieve_chunks(query: str, db: Session) -> list[dict]:
+def retrieve_chunks(query: str, db: Session, query_vector: list[float] | None = None) -> list[dict]:
     """
     Hybrid retrieval: combines pgvector semantic search with PostgreSQL
     full-text keyword search using Reciprocal Rank Fusion (RRF).
+
+    query_vector: pre-computed query embedding; if None it will be computed here.
     """
     candidate_limit = settings.top_k * CANDIDATE_MULTIPLIER
 
     # ── 1. Vector search (semantic) ───────────────────────
-    query_vector = embed_query(query)
+    if query_vector is None:
+        query_vector = embed_query(query)
     vector_results = _vector_search(query_vector, candidate_limit, db)
     logger.info(f"Vector search: {len(vector_results)} candidates")
 
