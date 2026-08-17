@@ -102,7 +102,7 @@ chunk_size=1000, overlap=200 was the sweet spot for the ISO 27001 test corpus �
         │                 │                               │
  ┌──────▼──────┐  ┌───────▼────────┐          ┌──────────▼──────┐
  │    Redis    │  │  PostgreSQL    │          │    Gemini API   │
- │             │  │  + pgvector   │          │                 │
+ │             │  │  + pgvector    │          │                 │
  │ Exact Cache │  │                │          │ gemini-embed-   │
  │ Semantic    │  │  Documents     │          │     001         │
  │   Cache     │  │  Chunks        │          │  (3072-dim)     │
